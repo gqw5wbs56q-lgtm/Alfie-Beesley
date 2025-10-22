@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Site — Modern Starter</title>
+  <meta name="description" content="A clean, responsive website starter template." />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">YourBrand</a>
+      <button id="nav-toggle" class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="hamburger"></span>
+      </button>
+      <nav id="main-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Build things people love</h1>
+          <p class="lead">Fast, accessible, and modern starter website — ready to customize.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#features">See features</a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero-media" aria-hidden="true">
+          <div class="card">Your image / screenshot here</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="container">
+        <h2>Features</h2>
+        <p class="section-sub">What you get out of the box</p>
+        <div class="cards">
+          <article class="card feature">
+            <h3>Responsive</h3>
+            <p>Looks great on phones, tablets and desktop.</p>
+          </article>
+          <article class="card feature">
+            <h3>Accessible</h3>
+            <p>Semantic markup, keyboard-friendly navigation and sufficient color contrast.</p>
+          </article>
+          <article class="card feature">
+            <h3>Customizable</h3>
+            <p>Easy CSS variables let you change colors and spacing quickly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <h2>About</h2>
+        <p>I built this starter so you can focus on your content. Replace text, swap images, add pages.</p>
+        <ul>
+          <li>Static, fast, and SEO-friendly</li>
+          <li>Minimal dependencies (none!)</li>
+          <li>Easy to extend with frameworks later</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p class="section-sub">Send a message or email directly</p>
+
+        <!-- Basic form — replace action with your backend or form-handling service -->
+        <form id="contact-form" class="contact-form" action="#" method="post" novalidate>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell me about your project" required></textarea>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Send message</button>
+            <a class="btn" href="mailto:you@example.com?subject=Website%20Inquiry">Or email me</a>
+          </div>
+
+          <p id="form-status" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> YourBrand. All rights reserved.</p>
+      <p class="small">Built with ❤️ — edit this template to make it yours.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+:root{
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --primary: #0b74ff;
+  --radius: 12px;
+  --container: 1100px;
+  --gap: 1.25rem;
+  --fw-bold: 700;
+  --fw-regular: 400;
+  --max-width: 1200px;
+}
+
+/* Basic reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Container */
+.container{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 1.25rem;
+}
+
+/* Header */
+.site-header{
+  background:linear-gradient(180deg, rgba(11,116,255,0.06), transparent);
+  position:sticky;
+  top:0;
+  z-index:40;
+  backdrop-filter: blur(6px);
+}
+.header-inner{
+  display:flex;
+  gap:var(--gap);
+  align-items:center;
+  justify-content:space-between;
+  padding:0.9rem 0;
+}
+.brand{font-weight:var(--fw-bold); text-decoration:none; color:var(--text); font-size:1.05rem}
+.site-nav ul{
+  display:flex;
+  gap:1rem;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.site-nav a{ text-decoration:none; color:var(--muted); padding:0.35rem 0.5rem; border-radius:8px}
+.site-nav a:hover, .site-nav a:focus{ color:var(--text); background:rgba(0,0,0,0.03)}
+
+/* Nav toggle for small screens */
+.nav-toggle{display:none; background:none; border:0; padding:0.35rem}
+.hamburger{
+  width:20px; height:2px; display:block; background:var(--text);
+  position:relative;
+}
+.hamburger::before, .hamburger::after{
+  content:""; width:20px; height:2px; display:block; background:var(--text);
+  position:absolute; left:0;
+}
+.hamburger::before{ top:-6px }
+.hamburger::after{ top:6px }
+
+/* Hero */
+.hero{ padding:3.25rem 0; }
+.hero-inner{ display:flex; gap:2rem; align-items:center; justify-content:space-between; flex-wrap:wrap }
+.hero-copy{ flex:1 1 380px; }
+.hero h1{ font-size:clamp(1.6rem, 4vw, 2.6rem); margin:0 0 0.5rem }
+.lead{ color:var(--muted); margin:0 0 1rem }
+.hero-media{ flex:0 0 320px; }
+.card{ border-radius:var(--radius); padding:1.2rem; background:linear-gradient(180deg,#fafafa,#fff); border:1px solid rgba(0,0,0,0.04); min-height:180px; display:flex; align-items:center; justify-content:center; color:var(--muted)}
+
+/* Buttons */
+.btn{ display:inline-block; padding:0.55rem 0.9rem; border-radius:10px; text-decoration:none; border:1px solid rgba(0,0,0,0.06); background:transparent; color:var(--text); font-weight:600}
+.btn.primary{ background:var(--primary); color:white; border:none }
+
+/* Sections */
+section{ padding:2.25rem 0; }
+.features .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin-top:1rem }
+.card.feature{ padding:1rem }
+
+/* Contact form */
+.contact-form{ max-width:720px; display:grid; gap:0.75rem }
+.contact-form label{ font-size:0.9rem; color:var(--muted) }
+.contact-form input, .contact-form textarea{
+  padding:0.65rem; border-radius:10px; border:1px solid rgba(0,0,0,0.08);
+  font-family:inherit; font-size:1rem; color:var(--text)
+}
+.form-actions{ display:flex; gap:0.5rem; align-items:center; margin-top:0.5rem }
+.form-status{ color:var(--muted); font-size:0.95rem; margin-top:0.5rem }
+
+/* Footer */
+.site-footer{ border-top:1px solid rgba(0,0,0,0.04); padding:1rem 0; color:var(--muted); font-size:0.9rem; text-align:center }
+
+/* Responsive */
+@media (max-width:880px){
+  .site-nav{ position:absolute; right:1.25rem; top:64px; background:var(--bg); box-shadow:0 6px 18px rgba(15,15,15,0.06); border-radius:12px; padding:0.5rem; display:none; }
+  .site-nav[data-open="true"]{ display:block }
+  .nav-toggle{ display:block }
+  .hero-media{ order:2; width:100% }
+}
+// Small JS: nav toggle, form validation, set year
+document.addEventListener('DOMContentLoaded', () => {
+  const navToggle = document.getElementById('nav-toggle');
+  const mainNav = document.getElementById('main-nav');
+  navToggle.addEventListener('click', () => {
+    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!expanded));
+    mainNav.toggleAttribute('data-open');
+    mainNav.setAttribute('data-open', String(!expanded));
+  });
+
+  // Close mobile nav on link click (nice UX)
+  mainNav.addEventListener('click', (ev) => {
+    if(ev.target.tagName === 'A' && window.innerWidth <= 880){
+      navToggle.setAttribute('aria-expanded','false');
+      mainNav.setAttribute('data-open','false');
+    }
+  });
+
+  // Simple form handling — replace with real backend integration if needed
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    status.textContent = '';
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+
+    if(!name || !email || !message){
+      status.textContent = 'Please complete all fields.';
+      return;
+    }
+    // Basic email pattern check
+    if(!/^\S+@\S+\.\S+$/.test(email)){
+      status.textContent = 'Please enter a valid email address.';
+      return;
+    }
+
+    // Demo behaviour: show success and clear form. Replace this block with fetch() to your API.
+    status.textContent = 'Thanks — your message looks good (demo mode).';
+    form.reset();
+  });
+
+  // Auto-year in footer
+  const y = new Date().getFullYear();
+  const el = document.getElementById('year');
+  if(el) el.textContent = y;
+});
